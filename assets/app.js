@@ -1394,13 +1394,16 @@ function theme(id){const t=TH[id],lt=h=>{const n=parseInt(h.slice(1),16),m=v=>Ma
  const st=document.createElement('style');st.textContent=`:root{--pr:${t[0]};--ac:${t[1]};--hbg:${hs}}@media(prefers-color-scheme:dark){:root{--pr:${lt(t[0])}}}html[data-t=dark]{--pr:${lt(t[0])}}html[data-t=light]{--pr:${t[0]}}`;document.head.appendChild(st);return t}
 const ID='Cours proposé par <b>Elabed Elmouldi</b> · Classe 3 Sc · A.S. 2026/2027';
 function boot(id){const i=C.findIndex(c=>c.id===id),c=C[i],T=theme(id);document.title=c.t+' – Cours 3 Sc';
- $('#hd').innerHTML=`<div class="big">${T[4]}</div><h1>${esc(c.t.replace(/^\d+\. /,''))}</h1><p>${T[5]}</p><p class="id">Chapitre ${i+1}/${C.length} · ${ID}</p>`;
- $('#nav').innerHTML=`<button class="nb" type="button" onclick="toggleDrawer()" title="Sommaire des chapitres" aria-label="Ouvrir le sommaire des chapitres" aria-controls="drawer" aria-expanded="false">☰ Chapitres</button><a class="nb" href="index.html">🏠 Index</a><a class="nb" href="mes-regles.html">📜 Mes règles</a>${i>0?`<a class="nb" href="${pg(i-1)}" title="${esc(C[i-1].t)}">◀ Précédent</a>`:''}${i<C.length-1?`<a class="nb" href="${pg(i+1)}" title="${esc(C[i+1].t)}">Suivant ▶</a>`:''}<a class="nb" target="_blank" rel="noopener" href="${EDI}">▶ Éditeur Python</a>`;
- build(c)}
-function indexPage(){document.title='Algorithmique et programmation – 3 Sc';
- $('#hd').innerHTML=`<div class="big">🐍</div><h1>Algorithmique et programmation Python</h1><p>3ème année – Mathématiques, Sciences expérimentales, Sciences techniques · Aide pédagogique Sept. 2026</p><p class="id">${ID}</p>`;
- $('#nav').innerHTML=`<button class="nb" type="button" onclick="toggleDrawer()" title="Sommaire des chapitres" aria-label="Ouvrir le sommaire des chapitres" aria-controls="drawer" aria-expanded="false">☰ Chapitres</button><a class="nb" href="mes-regles.html">📜 Mes règles</a><a class="nb" target="_blank" rel="noopener" href="${EDI}">▶ Éditeur Python en ligne</a>`;
- $('#main').innerHTML='<div class="card hero"><img src="assets/img/couverture.jpg" alt="Couverture du cours"><div><h3>Bienvenue</h3><p>Ce cours couvre le programme d’informatique de la 3ème année : démarche de résolution, structures de données, conditionnels, itératifs, chaînes, tableaux, modules, recherches et tris. Chaque chapitre propose cours, animations, exercices corrigés et quiz.</p></div></div><div class="card" style="border:2px solid #c69b48;background:linear-gradient(135deg,#fff,#faf7f0);margin-bottom:24px;border-radius:12px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,0.06)"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px"><div><h3 style="margin:0 0 6px;color:#173c30;font-size:1.25rem">📜 Mes règles d’or pour la vie</h3><p style="margin:0;color:#555;line-height:1.5">Découvrez 200 règles de vie, composez votre propre sélection personnalisée et exportez ou imprimez votre liste.</p></div><a class="btn" href="mes-regles.html" style="background:#173c30;color:#f1d99d;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:bold;white-space:nowrap">Découvrir les règles →</a></div></div><h2>Sommaire des cours</h2><div class="grid">'+C.map((c,i)=>{const T=TH[c.id];return `<a class="gc" style="--c:${T[0]};--c2:${T[3]};animation-delay:${i*.05}s" href="${pg(i)}"><span class="gi">${T[4]}</span><b>${esc(c.t)}</b><small>${T[5]}</small><em>${c.ex?c.ex.length/2:0} exercices corrigés · ${c.q?c.q.length:0} questions · 💡 schéma explicatif${(c.anim||c.S.some(s=>s.an)||c.id==='syn')?' · 🎬 animations':''}</em></a>`}).join('')+'</div><div class="card"><h3>🧠 Carte mentale du cours</h3><a href="assets/img/carte-mentale.jpg" target="_blank"><img class="inf" src="assets/img/carte-mentale.jpg" alt="Carte mentale du cours"></a><p style="font-size:.8rem">Cliquer pour agrandir. Une carte mentale détaillée est aussi proposée au début de chaque chapitre.</p></div><div class="card"><h3>📥 Ressources à télécharger</h3><ul><li><a href="ressources/livret_eleve_3sc.pdf" target="_blank">Livret de l’élève (PDF, sans corrigés)</a></li><li><a href="ressources/fiches_revision_3sc.pdf" target="_blank">Fiches de révision (PDF, 1 page par chapitre)</a></li><li><a href="ressources/fiches_TP_eleve_3sc.pdf" target="_blank">Fiches de TP (PDF, élève)</a></li></ul></div><div class="card"><h3>Comment utiliser ce cours</h3><p>Chaque chapitre est une page indépendante : suivez l’ordre proposé ou choisissez un chapitre. Dans chaque page : cours, TDO, algorithme, code Python, animations, exercices corrigés et quiz. Le bouton « Éditeur Python » ouvre un éditeur en ligne (Internet requis) ; tout le reste fonctionne hors ligne.</p></div>';
+ $('#hd').innerHTML=`<div class="top-bar"><span><a href="index.html" style="color:#ffffff;text-decoration:none">← Accueil UNIVERSITY CONNECT</a> &nbsp;|&nbsp; Algorithmique &amp; Python</span><span>Chapitre ${i+1}/${C.length} · ${ID}</span></div><div class="chapter-hero"><div class="big">${T[4]}</div><h1>${esc(c.t.replace(/^\d+\. /,''))}</h1><p>${T[5]}</p><div class="chapter-meta"><span class="pill gold">Niveau 3ème Sciences</span><span class="pill blue">Chapitre ${i+1} sur ${C.length}</span><span class="pill light">${c.ex?c.ex.length/2:0} exercices corrigés</span></div></div>`;
+ $('#nav').innerHTML=`<button class="nb" type="button" onclick="toggleDrawer()" title="Sommaire des chapitres" aria-label="Ouvrir le sommaire des chapitres" aria-controls="drawer" aria-expanded="false">☰ Chapitres</button><a class="nb" href="index.html">🏠 Accueil</a><a class="nb" href="mes-regles.html">📜 Mes règles</a>${i>0?`<a class="nb" href="${pg(i-1)}" title="${esc(C[i-1].t)}">◀ Précédent</a>`:''}${i<C.length-1?`<a class="nb" href="${pg(i+1)}" title="${esc(C[i+1].t)}">Suivant ▶</a>`:''}<a class="nb" target="_blank" rel="noopener" href="${EDI}">▶ Éditeur Python</a>`;
+ build(c);
+ renderUniversityFooter();
+}
+function indexPage(){document.title='UNIVERSITY CONNECT – Cours Algorithme & Python 3 Sc';
+ $('#hd').innerHTML=`<div class="top-bar"><span>Apprendre, partager, collaborer et réussir</span><span>Aide &nbsp;|&nbsp; Langue : FR &nbsp;|&nbsp; Classe 3 Sc</span></div><section class="hero-uc"><div class="hero-content"><span class="eyebrow-uc">UNIVERSITY CONNECT · INFORMATIQUE 3 SC</span><h1>Apprendre, partager,<br>collaborer et <em>réussir</em></h1><p>Un espace universitaire ouvert pour explorer les cours d’algorithmique et de programmation Python, visualiser les concepts avec des animations interactives et réussir ses évaluations.</p><div class="hero-actions"><a class="btn or" href="#sommaire">Découvrir les cours &rarr;</a><a class="btn line" target="_blank" rel="noopener" href="${EDI}">Éditeur Python en ligne &rarr;</a><button class="btn ghost-white" type="button" onclick="showBilan()">Mon bilan &rarr;</button></div></div><div class="hero-media"><img src="assets/img/couverture.jpg" alt="Algorithmique et Programmation Python"></div></section>`;
+ $('#nav').innerHTML=`<button class="nb" type="button" onclick="toggleDrawer()" title="Sommaire des chapitres" aria-label="Ouvrir le sommaire des chapitres" aria-controls="drawer" aria-expanded="false">☰ Chapitres</button><a class="nb" href="#espaces">Domaines</a><a class="nb" href="#sommaire">Sommaire</a><a class="nb" href="mes-regles.html">📜 Mes règles</a><a class="nb" target="_blank" rel="noopener" href="${EDI}">▶ Éditeur Python en ligne</a>`;
+ $('#main').innerHTML=`<h2 class="sec" id="espaces">Explorez les domaines du cours</h2><p class="sous">Des ressources organisées par grands domaines pour apprendre, pratiquer et progresser.</p><div class="grid-esp"><div class="esp"><div class="esp-icon">🧭</div><h3>Logique &amp; Démarche</h3><p>Méthodologie de résolution, analyse, TDO, codage Python et validation rigoureuse.</p><a class="btn dark" href="01-dem.html">Explorer &rarr;</a></div><div class="esp"><div class="esp-icon">🧱</div><h3>Données &amp; Structures</h3><p>Constantes, variables, types simples, chaînes de caractères et tableaux à 1D et 2D.</p><a class="btn dark" href="02-sd.html">Explorer &rarr;</a></div><div class="esp"><div class="esp-icon">⚙️</div><h3>Traitements &amp; Modules</h3><p>Structures conditionnelles (Si/Selon), boucles (Pour/Tant que/Répéter) et sous-programmes.</p><a class="btn dark" href="04-cond.html">Explorer &rarr;</a></div><div class="esp"><div class="esp-icon">🏆</div><h3>Algorithmes &amp; Examens</h3><p>Recherches séquentielle et dichotomique, tris, 3 séries progressives et devoirs corrigés.</p><a class="btn or" href="15-eval.html">Explorer &rarr;</a></div></div><div class="val"><div><b>Partager les ressources</b>Cours complets, TDO, algorithmes, codes Python, fiches PDF et livret.</div><div><b>Apprendre à son rythme</b>Animations interactives, simulateurs et auto-évaluation immédiate.</div><div><b>Collaborer et progresser</b>Méthodologie structurée vers l’excellence académique.</div></div><div class="card" style="border:2px solid var(--or);background:linear-gradient(135deg,#ffffff,#fffdf5);margin-bottom:24px;border-radius:12px;padding:22px;box-shadow:0 4px 14px rgba(11,42,107,0.06)"><div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px"><div><h3 style="margin:0 0 6px;color:var(--bleu);font-size:1.25rem;font-family:var(--font-serif)">📜 Mes règles d’or pour la vie</h3><p style="margin:0;color:var(--tx-soft);line-height:1.5">Découvrez 200 règles de vie, composez votre sélection personnalisée et exportez ou imprimez votre liste.</p></div><a class="btn or" href="mes-regles.html" style="padding:10px 18px;white-space:nowrap">Découvrir les règles &rarr;</a></div></div><h2 class="sec" id="sommaire">Sommaire des 16 chapitres</h2><p class="sous">L’ensemble des cours d’algorithmique et programmation Python du programme officiel.</p><div class="grid">`+C.map((c,i)=>{const T=TH[c.id];return `<a class="gc" style="--c:${T[0]};--c2:${T[3]};animation-delay:${i*.05}s" href="${pg(i)}"><span class="gi">${T[4]}</span><b>${esc(c.t)}</b><small>${T[5]}</small><em>${c.ex?c.ex.length/2:0} exercices corrigés · ${c.q?c.q.length:0} questions · 💡 schéma explicatif${(c.anim||c.S.some(s=>s.an)||c.id==='syn')?' · 🎬 animations':''}</em></a>`}).join('')+`</div><div class="card"><h3>🧠 Carte mentale du cours</h3><a href="assets/img/carte-mentale.jpg" target="_blank"><img class="inf" src="assets/img/carte-mentale.jpg" alt="Carte mentale du cours"></a><p style="font-size:.8rem;color:var(--mu);margin-top:8px">Cliquer pour agrandir. Une carte mentale détaillée est aussi proposée au début de chaque chapitre.</p></div><div class="card"><h3>📥 Ressources pédagogiques à télécharger</h3><ul style="line-height:1.8"><li><a href="ressources/livret_eleve_3sc.pdf" target="_blank">📄 Livret de l’élève (PDF complet)</a></li><li><a href="ressources/fiches_revision_3sc.pdf" target="_blank">📑 Fiches de révision de synthèse (PDF, 1 page par chapitre)</a></li><li><a href="ressources/fiches_TP_eleve_3sc.pdf" target="_blank">🧪 Fiches de Travaux Pratiques élève (PDF)</a></li></ul></div><div class="card"><h3>Comment utiliser cette plateforme</h3><p style="line-height:1.6">Chaque chapitre est un module indépendant : suivez l’ordre recommandé ou naviguez directement vers une notion. Dans chaque module : cours magistral, TDO, algorithme, code Python exécutable, animations pas à pas, exercices avec vérification automatique et quiz. Le bouton « Éditeur Python » ouvre un interpréteur complet dans le cloud ; le reste de la plateforme fonctionne entièrement hors ligne.</p></div>`;
+ renderUniversityFooter();
 }
 /* ===== Animations ===== */
 let steps=[],k=0,timer=null;
@@ -2117,4 +2120,52 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   });
+}
+
+
+function renderUniversityFooter() {
+  const f = document.querySelector('footer');
+  if (!f) return;
+  f.innerHTML = `
+    <div class="fgrid">
+      <div>
+        <div style="font-family:var(--font-serif);font-size:1.35rem;font-weight:bold;color:var(--or);margin-bottom:8px;letter-spacing:0.5px">UNIVERSITY CONNECT</div>
+        <p style="font-size:0.88rem;line-height:1.55;color:#cfe0fc;margin:0 0 12px">Plateforme pédagogique universitaire d'excellence pour l'apprentissage de l'algorithmique et de la programmation en Python.</p>
+        <div style="font-size:0.8rem;color:#9bb7ea">Niveau 3ème Sciences · Année 2026/2027 · A.S.</div>
+      </div>
+      <div>
+        <h4>Chapitres Clés</h4>
+        <ul>
+          <li><a href="01-dem.html">1. Démarche de résolution</a></li>
+          <li><a href="02-sd.html">2. Structures de données</a></li>
+          <li><a href="03-syn.html">3. Organigrammes animés</a></li>
+          <li><a href="04-cond.html">4. Traitements conditionnels</a></li>
+          <li><a href="05-iter.html">5. Traitements itératifs</a></li>
+          <li><a href="08-tab.html">6. Tableaux &amp; Matrices</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Outils &amp; Pratique</h4>
+        <ul>
+          <li><a href="${EDI}" target="_blank" rel="noopener">▶ Éditeur Python en ligne</a></li>
+          <li><a href="15-eval.html">🎓 Séries &amp; Évaluations</a></li>
+          <li><a href="mes-regles.html">📜 Mes 200 règles d'or</a></li>
+          <li><a href="javascript:void(0)" onclick="showBilan()">🏆 Mon bilan &amp; badges</a></li>
+          <li><a href="javascript:void(0)" onclick="toggleDrawer()">☰ Sommaire latéral</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Ressources &amp; Supports</h4>
+        <ul>
+          <li><a href="ressources/livret_eleve_3sc.pdf" target="_blank">📥 Livret de l'élève (PDF)</a></li>
+          <li><a href="ressources/fiches_revision_3sc.pdf" target="_blank">📄 Fiches de révision (PDF)</a></li>
+          <li><a href="ressources/fiches_TP_eleve_3sc.pdf" target="_blank">🧪 Fiches de TP (PDF)</a></li>
+          <li><a href="assets/img/carte-mentale.jpg" target="_blank">🧠 Carte mentale globale</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      © 2026 UNIVERSITY CONNECT · Algorithmique &amp; Programmation Python · Proposé par Elabed Elmouldi · Fonctionne hors connexion
+    </div>
+  `;
 }
