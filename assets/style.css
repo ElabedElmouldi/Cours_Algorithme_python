@@ -6,79 +6,85 @@
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
+  /* ==========================================================================
+     UNIVERSITY CONNECT DESIGN SYSTEM
+     Auteur : Elabed Elmouldi | Thème officiel University Connect
+     ========================================================================== */
+  --bleu: #0b2a6b;
+  --bleu2: #123a8c;
+  --bleu-dark: #071a45;
+  --bleu-light: #dbe8ff;
+  --or: #f5b400;
+  --or-hover: #dfa300;
+  --or-soft: rgba(245, 180, 0, 0.15);
+  --fond: #eef3fb;
+  --txt: #10213f;
+  --txt-soft: #384c70;
+  --mu: #607294;
+  --bd: #dbe5f6;
+  --bd-focus: #0b2a6b;
+
+  --font-serif: Georgia, 'Times New Roman', serif;
   --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Palette claire */
-  --bg: #f8fafc;
-  --bg-subtle: #f1f5f9;
+  /* Palette claire alignée University Connect */
+  --bg: var(--fond);
+  --bg-subtle: #e3ecf9;
   --card: #ffffff;
   --card-rgb: 255, 255, 255;
-  --tx: #0f172a;
-  --tx-soft: #334155;
-  --mu: #64748b;
-  --bd: #e2e8f0;
-  --bd-focus: #3b82f6;
+  --tx: var(--txt);
+  --tx-soft: var(--txt-soft);
 
   /* Couleurs d'accent */
-  --pr: #2563eb;
-  --pr-hover: #1d4ed8;
-  --pr-soft: rgba(37, 99, 235, 0.08);
-  --ac: #f59e0b;
-  --ac-soft: rgba(245, 158, 11, 0.12);
-  --ok: #10b981;
-  --ok-soft: rgba(16, 185, 129, 0.12);
-  --danger: #ef4444;
+  --pr: var(--bleu);
+  --pr-hover: var(--bleu2);
+  --pr-soft: rgba(11, 42, 107, 0.08);
+  --ac: var(--or);
+  --ac-soft: var(--or-soft);
+  --ok: #0d8a56;
+  --ok-soft: rgba(13, 138, 86, 0.12);
+  --danger: #dc2626;
 
   /* Code & terminaux */
-  --code: #0f172a;
-  --code-tx: #e2e8f0;
+  --code: #071a45;
+  --code-tx: #e2ecfa;
 
-  /* Ombres */
-  --sh-sm: 0 1px 3px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
-  --sh-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-  --sh-lg: 0 10px 25px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+  /* Ombres & arrondis */
+  --sh-sm: 0 1px 3px 0 rgba(11, 42, 107, 0.05), 0 1px 2px -1px rgba(11, 42, 107, 0.03);
+  --sh-md: 0 3px 12px rgba(11, 42, 107, 0.08), 0 2px 4px -2px rgba(11, 42, 107, 0.05);
+  --sh-lg: 0 10px 25px -3px rgba(11, 42, 107, 0.12), 0 4px 6px -4px rgba(11, 42, 107, 0.06);
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-full: 9999px;
 }
 
-/* Mode sombre */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #090d16;
-    --bg-subtle: #0f172a;
-    --card: #111827;
-    --card-rgb: 17, 24, 39;
-    --tx: #f8fafc;
-    --tx-soft: #cbd5e1;
-    --mu: #94a3b8;
-    --bd: #1e293b;
-    --pr: #60a5fa;
-    --pr-hover: #93c5fd;
-    --pr-soft: rgba(96, 165, 250, 0.12);
-    --sh-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3);
-    --sh-md: 0 4px 12px rgb(0 0 0 / 0.4);
-    --sh-lg: 0 12px 30px rgb(0 0 0 / 0.5);
-  }
-}
+[data-t="dark"] {
+  --bleu: #3b82f6;
+  --bleu2: #60a5fa;
+  --bleu-dark: #070e1e;
+  --bleu-light: #1e3563;
+  --or: #f5b400;
+  --or-hover: #fbbf24;
+  --fond: #070e1e;
+  --txt: #f0f5ff;
+  --txt-soft: #cbd8f2;
+  --mu: #8ca2cc;
+  --bd: #1c336b;
+  --bd-focus: #60a5fa;
 
-html[data-t="dark"] {
-  --bg: #090d16;
-  --bg-subtle: #0f172a;
-  --card: #111827;
-  --card-rgb: 17, 24, 39;
-  --tx: #f8fafc;
-  --tx-soft: #cbd5e1;
-  --mu: #94a3b8;
-  --bd: #1e293b;
-  --pr: #60a5fa;
-  --pr-hover: #93c5fd;
-  --pr-soft: rgba(96, 165, 250, 0.12);
-  --sh-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3);
-  --sh-md: 0 4px 12px rgb(0 0 0 / 0.4);
-  --sh-lg: 0 12px 30px rgb(0 0 0 / 0.5);
+  --bg: #070e1e;
+  --bg-subtle: #0d1936;
+  --card: #0f1d3d;
+  --card-rgb: 15, 29, 61;
+  --tx: #f0f5ff;
+  --tx-soft: #cbd8f2;
+  --pr: #3b82f6;
+  --pr-hover: #60a5fa;
+  --pr-soft: rgba(59, 130, 246, 0.15);
+  --code: #040813;
+  --code-tx: #e2ecfa;
 }
 
 html[data-t="light"] {
@@ -2026,4 +2032,526 @@ body[data-theme="dark"] .var-card.aux {
   font-size: 0.95rem;
   margin-bottom: 4px;
   color: var(--pr);
+}
+
+
+/* ==========================================================================
+   UNIVERSITY CONNECT STYLES (Enrichissements 2026)
+   ========================================================================== */
+
+/* Top bar bandeau universitaire */
+.top, .top-bar {
+  background: var(--bleu-dark);
+  color: #ffffff;
+  font-style: italic;
+  padding: 8px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+  letter-spacing: 0.3px;
+}
+.top span:last-child, .top-bar span:last-child {
+  font-style: normal;
+  font-size: 13px;
+  color: #cfe0fc;
+}
+
+/* Typographie prestigieuse University Connect */
+h1, h2, h3, .hero-uc h1, .chapter-hero h1 {
+  font-family: var(--font-serif);
+}
+
+header {
+  background: linear-gradient(90deg, var(--bleu-dark) 45%, var(--bleu) 100%) !important;
+  color: #ffffff !important;
+  padding: 0 !important;
+  box-shadow: 0 4px 20px -2px rgba(7, 26, 69, 0.3) !important;
+}
+
+header::before {
+  background: radial-gradient(circle at 15% 30%, rgba(245, 180, 0, 0.15) 0%, transparent 45%),
+              radial-gradient(circle at 85% 70%, rgba(18, 58, 140, 0.35) 0%, transparent 55%) !important;
+}
+
+/* Hero University Connect */
+.hero-uc {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  overflow: hidden;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 34px 28px 40px;
+  gap: 32px;
+}
+.hero-uc .hero-content {
+  text-align: left;
+}
+.hero-uc .eyebrow-uc {
+  display: inline-block;
+  background: rgba(245, 180, 0, 0.18);
+  color: var(--or);
+  border: 1px solid rgba(245, 180, 0, 0.4);
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.hero-uc h1 {
+  font-size: 2.85rem;
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-weight: 700;
+}
+.hero-uc h1 em {
+  color: var(--or);
+  font-style: italic;
+  text-shadow: 0 2px 10px rgba(245, 180, 0, 0.3);
+}
+.hero-uc p {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: #dbe8ff;
+  max-width: 540px;
+  margin: 0 0 24px;
+}
+.hero-uc .hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.hero-uc .hero-media {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero-uc .hero-media img {
+  width: 100%;
+  max-height: 340px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  border: 3px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Chapter Hero Banner */
+.chapter-hero {
+  padding: 34px 20px 30px;
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.chapter-hero .big {
+  font-size: 3.2rem;
+  margin-bottom: 10px;
+}
+.chapter-hero h1 {
+  font-size: 2.3rem;
+  margin: 0 0 10px;
+  color: #ffffff;
+  font-weight: 700;
+}
+.chapter-hero p {
+  color: #cfe0fc;
+  font-size: 1.05rem;
+  margin: 0 0 16px;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.chapter-hero .chapter-meta {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* University Connect Section Headers */
+h2.sec, h2 {
+  text-align: center;
+  color: var(--bleu);
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  margin: 36px 16px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+h2.sec:before, h2.sec:after,
+h2:before, h2:after {
+  content: "";
+  display: inline-block;
+  width: 50px;
+  height: 3px;
+  background: var(--or);
+  vertical-align: middle;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.sous {
+  text-align: center;
+  font-style: italic;
+  color: var(--mu);
+  font-size: 1rem;
+  margin: 0 16px 26px;
+}
+
+/* University Connect Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  gap: 8px;
+}
+.btn.or {
+  background: var(--or);
+  color: #10213f;
+  box-shadow: 0 3px 10px rgba(245, 180, 0, 0.35);
+}
+.btn.or:hover {
+  background: var(--or-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(245, 180, 0, 0.45);
+}
+.btn.dark {
+  background: var(--bleu);
+  color: #ffffff;
+  padding: 9px 20px;
+  border-radius: 20px;
+}
+.btn.dark:hover {
+  background: var(--bleu2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(11, 42, 107, 0.25);
+}
+.btn.line {
+  border-color: #ffffff;
+  color: #ffffff;
+  background: transparent;
+}
+.btn.line:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+.btn.ghost {
+  border-color: var(--bleu);
+  color: var(--bleu);
+  background: transparent;
+}
+.btn.ghost:hover {
+  background: var(--bleu);
+  color: #ffffff;
+}
+.btn.ghost-white {
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+.btn.ghost-white:hover {
+  background: #ffffff;
+  color: var(--bleu);
+  border-color: #ffffff;
+}
+
+/* University Connect Values Strip */
+.val {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+  max-width: 1150px;
+  margin: 20px auto 34px;
+  padding: 16px 20px;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--bd);
+  box-shadow: var(--sh-md);
+}
+.val div {
+  padding: 12px 18px;
+  border-left: 1px solid #dbe5f6;
+  font-size: 0.93rem;
+  color: var(--tx-soft);
+  line-height: 1.5;
+}
+.val div:first-child {
+  border-left: 0;
+}
+.val b {
+  display: block;
+  color: var(--bleu);
+  font-size: 1.15rem;
+  margin-bottom: 6px;
+  font-family: var(--font-serif);
+}
+
+/* Espaces d'apprentissage University Connect */
+.grid-esp {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  max-width: 1150px;
+  margin: 0 auto 34px;
+  padding: 0 16px;
+}
+.esp {
+  background: linear-gradient(180deg, #ffffff 0%, #eaf1fc 100%);
+  border: 1px solid var(--bd);
+  border-top: 4px solid var(--or);
+  border-radius: var(--radius-md);
+  text-align: center;
+  padding: 22px 18px;
+  box-shadow: var(--sh-md);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+.esp:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sh-lg);
+  border-color: var(--bleu);
+}
+.esp .esp-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+.esp h3 {
+  margin: 0 0 8px;
+  color: var(--bleu);
+  font-size: 1.15rem;
+  font-family: var(--font-serif);
+}
+.esp p {
+  font-size: 0.88rem;
+  color: var(--tx-soft);
+  margin: 0 0 16px;
+  line-height: 1.5;
+  flex: 1;
+}
+
+/* Chapter Cards (.gc) stylées University Connect */
+.gc {
+  background: linear-gradient(180deg, #ffffff 0%, #f4f8fd 100%) !important;
+  border: 1px solid var(--bd) !important;
+  border-left: 5px solid var(--or) !important;
+  box-shadow: var(--sh-md) !important;
+  border-radius: var(--radius-md) !important;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+.gc:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 8px 24px rgba(11, 42, 107, 0.14) !important;
+  border-color: var(--bleu) !important;
+  border-left-color: var(--bleu) !important;
+}
+.gc b {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  color: var(--bleu) !important;
+}
+.gc small {
+  color: var(--tx-soft) !important;
+}
+.gc em {
+  background: #dbe8ff !important;
+  color: var(--bleu) !important;
+  border-radius: 12px !important;
+  padding: 3px 10px !important;
+  font-weight: 600 !important;
+  font-size: 0.78rem !important;
+  display: inline-block !important;
+  margin-top: 6px !important;
+}
+
+/* University Connect Badges / Pills */
+.pill {
+  display: inline-block;
+  background: var(--bleu-light);
+  color: var(--bleu);
+  border-radius: 14px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.pill.gold {
+  background: var(--or-soft);
+  color: #925800;
+  border: 1px solid rgba(245, 180, 0, 0.4);
+}
+.pill.blue {
+  background: var(--bleu-light);
+  color: var(--bleu);
+}
+.pill.light {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Cards générales */
+.card {
+  border: 1px solid var(--bd);
+  border-radius: var(--radius-md);
+  box-shadow: var(--sh-md);
+}
+.card h3 {
+  color: var(--bleu);
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+/* Navigation Bar */
+nav {
+  background: #ffffff !important;
+  border-bottom: 1px solid #dde5f3 !important;
+  box-shadow: 0 2px 10px rgba(11, 42, 107, 0.05) !important;
+}
+nav button, .nb {
+  border: 1px solid var(--bd) !important;
+  background: #ffffff !important;
+  color: var(--txt) !important;
+  font-weight: 600 !important;
+}
+nav button:hover, .nb:hover {
+  background: var(--bleu) !important;
+  color: #ffffff !important;
+  border-color: var(--bleu) !important;
+}
+nav button.on, .nb.act {
+  background: var(--bleu) !important;
+  color: #ffffff !important;
+  border-color: var(--bleu) !important;
+}
+
+/* Drawer Navigation */
+.drawer-head {
+  background: var(--bleu-dark) !important;
+  color: #ffffff !important;
+}
+.drawer-title h2 {
+  color: #ffffff !important;
+  font-family: var(--font-serif);
+}
+.drawer-title h2:before, .drawer-title h2:after {
+  display: none !important;
+}
+.drawer-item.active {
+  background: var(--bleu-light) !important;
+  color: var(--bleu) !important;
+  border-left: 4px solid var(--bleu) !important;
+}
+
+/* Footer University Connect */
+footer {
+  background: var(--bleu-dark) !important;
+  color: #ffffff !important;
+  padding: 40px 24px 20px !important;
+  margin-top: 50px !important;
+  border-top: 4px solid var(--or) !important;
+  text-align: left !important;
+}
+.fgrid {
+  display: grid;
+  grid-template-columns: 1.35fr repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+footer h4 {
+  margin: 0 0 12px;
+  color: var(--or);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  letter-spacing: 0.3px;
+}
+footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+footer li {
+  margin: 7px 0;
+  font-size: 0.88rem;
+  color: #cfe0fc;
+}
+footer a {
+  color: #cfe0fc !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease;
+}
+footer a:hover {
+  color: var(--or) !important;
+  text-decoration: underline !important;
+}
+footer .copy {
+  max-width: 1150px;
+  margin: 30px auto 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 16px;
+  font-size: 0.84rem;
+  color: #a0bde8;
+  text-align: center;
+}
+
+@media(max-width: 860px) {
+  .hero-uc {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .hero-uc .hero-content {
+    text-align: center;
+  }
+  .hero-uc h1 {
+    font-size: 2.2rem;
+  }
+  .hero-uc .hero-actions {
+    justify-content: center;
+  }
+  .hero-uc .hero-media {
+    order: -1;
+  }
+  .hero-uc .hero-media img {
+    max-height: 220px;
+  }
+  .grid-esp {
+    grid-template-columns: 1fr 1fr;
+  }
+  .val {
+    grid-template-columns: 1fr;
+  }
+  .val div {
+    border-left: 0;
+    border-top: 1px solid #dbe5f6;
+  }
+  .val div:first-child {
+    border-top: 0;
+  }
+  .fgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media(max-width: 520px) {
+  .grid-esp {
+    grid-template-columns: 1fr;
+  }
+  .fgrid {
+    grid-template-columns: 1fr;
+  }
 }
