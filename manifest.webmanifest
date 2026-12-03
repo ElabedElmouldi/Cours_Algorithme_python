@@ -1,11 +1,11 @@
 {
-  "name": "Cours Algorithmique & Python - 3ème Sciences",
-  "short_name": "AlgoPython 3Sc",
-  "description": "Cours complet, exercices d'auto-évaluation et animations interactives d'algorithmique et programmation Python.",
+  "name": "UNIVERSITY CONNECT – Algorithmique & Python",
+  "short_name": "UniConnect Algo",
+  "description": "Plateforme d'excellence pour l'apprentissage de l'algorithmique et de la programmation Python 3ème Sciences.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#090d16",
-  "theme_color": "#2563eb",
+  "background_color": "#071a45",
+  "theme_color": "#0b2a6b",
   "icons": [
     {
       "src": "assets/img/couverture.jpg",
